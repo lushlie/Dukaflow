@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "495144918546",
+    "project_id": "dukaflow-cfd90",
+    "storage_bucket": "dukaflow-cfd90.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:495144918546:android:ad164b70808068a0c582cb",
+        "android_client_info": {
+          "package_name": "com.lushlie.dukaflow"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBpXHTahA1qLmCa0gpvvp0ZrXBG7GQxtJY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
