@@ -1,0 +1,258 @@
+package com.lushlie.dukaflow.ui.screens.products
+
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
+import coil.compose.AsyncImage
+import com.lushlie.dukaflow.R
+import com.lushlie.dukaflow.data.ProductViewModel
+import com.lushlie.dukaflow.ui.theme.*
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AddProductScreen(navController: NavController) {
+    var name by remember { mutableStateOf("") }
+    var category by remember { mutableStateOf("") }
+    var brand by remember { mutableStateOf("") }
+    var price by remember { mutableStateOf("") }
+    var description by remember { mutableStateOf("") }
+
+    val imageUri = rememberSaveable { mutableStateOf<Uri?>(null) }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        uri?.let { imageUri.value = it }
+    }
+
+    val productViewModel: ProductViewModel = viewModel()
+    val context = LocalContext.current
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Add New Product", color = Color.White, fontWeight = FontWeight.Bold) },
+                navigationIcon = {
+                    IconButton(onClick = { navController.popBackStack() }) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = SageGreen)
+            )
+        }
+    ) { paddingValues ->
+        Column(
+            modifier = Modifier
+                .padding(paddingValues)
+                .fillMaxSize()
+                .background(CreamBg)
+                .verticalScroll(rememberScrollState())
+                .padding(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            // Image Upload Section
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = CreamSurface),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Surface(
+                        shape = CircleShape,
+                        shadowElevation = 4.dp,
+                        color = SageGreenLight,
+                        modifier = Modifier
+                            .size(130.dp)
+                            .clickable { launcher.launch("image/*") }
+                    ) {
+                        AnimatedContent(
+                            targetState = imageUri.value,
+                            label = "Image Picker Animation"
+                        ) { targetUri ->
+                            AsyncImage(
+                                model = targetUri ?: R.drawable.icon,
+                                contentDescription = "Product Image",
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    Text(
+                        text = if (imageUri.value != null) "Tap to change image" else "Tap to upload product photo",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = SageGreen
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            // Form Inputs Card
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = CreamSurface),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp)
+                ) {
+                    val fieldShape = RoundedCornerShape(12.dp)
+
+                    OutlinedTextField(
+                        value = name,
+                        onValueChange = { name = it },
+                        label = { Text("Product Name") },
+                        placeholder = { Text("e.g. Maize Flour 2kg") },
+                        leadingIcon = { Icon(Icons.Default.Edit, contentDescription = null, tint = DustyBlue) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = fieldShape,
+                        singleLine = true
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    OutlinedTextField(
+                        value = category,
+                        onValueChange = { category = it },
+                        label = { Text("Category") },
+                        placeholder = { Text("e.g. Grocery, Electronics") },
+                        leadingIcon = { Icon(Icons.AutoMirrored.Filled.List, contentDescription = null, tint = DustyBlue) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = fieldShape,
+                        singleLine = true
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    OutlinedTextField(
+                        value = brand,
+                        onValueChange = { brand = it },
+                        label = { Text("Brand / Manufacturer") },
+                        placeholder = { Text("e.g. Unga Limited") },
+                        leadingIcon = { Icon(Icons.Default.Info, contentDescription = null, tint = DustyBlue) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = fieldShape,
+                        singleLine = true
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    OutlinedTextField(
+                        value = price,
+                        onValueChange = { price = it },
+                        label = { Text("Price (KSh)") },
+                        placeholder = { Text("e.g. 250") },
+                        leadingIcon = { Icon(Icons.Default.ShoppingCart, contentDescription = null, tint = DustyBlue) },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = fieldShape,
+                        singleLine = true
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    OutlinedTextField(
+                        value = description,
+                        onValueChange = { description = it },
+                        label = { Text("Product Description") },
+                        placeholder = { Text("Item features, quantity specs...") },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(110.dp),
+                        shape = fieldShape,
+                        maxLines = 4
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Action Buttons
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                OutlinedButton(
+                    onClick = { navController.popBackStack() },
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(52.dp)
+                ) {
+                    Text("Cancel", color = CharcoalText)
+                }
+
+                Button(
+                    onClick = {
+                        productViewModel.uploadProduct(
+                            imageUri.value,
+                            name,
+                            category,
+                            brand,
+                            price,
+                            description,
+                            context,
+                            navController
+                        )
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = SageGreen),
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .weight(1.5f)
+                        .height(52.dp)
+                ) {
+                    Text("Save Product", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+        }
+    }
+}
+
+@Composable
+@Preview(showBackground = true)
+fun AddProductScreenPreview() {
+    AddProductScreen(rememberNavController())
+}

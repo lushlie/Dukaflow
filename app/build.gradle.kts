@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId = "com.lushlie.dukaflow"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
@@ -59,6 +59,17 @@ dependencies {
     //navigation dependencies
     implementation("androidx.navigation:navigation-runtime-ktx:2.10.2")
     implementation("androidx.navigation:navigation-compose:2.10.2")
+
+    //Icons
+    implementation("androidx.compose.material:material-icons-core:1.7.8")
+
+    //Cloudinary and retrofit
+    implementation("io.coil-kt:coil-compose:2.0.0")
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.9.3")
+    implementation("com.cloudinary:cloudinary-android:2.3.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 
 
 }
