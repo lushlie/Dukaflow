@@ -1,10 +1,8 @@
 package com.lushlie.dukaflow.ui.screens.auth
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -18,7 +16,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -27,7 +24,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
-import com.lushlie.dukaflow.R
 import com.lushlie.dukaflow.data.AuthViewModel
 import com.lushlie.dukaflow.navigation.ROUTE_LOGIN
 import com.lushlie.dukaflow.ui.theme.*
@@ -55,26 +51,6 @@ fun RegistrationScreen(navController: NavController) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Surface(
-                shape = CircleShape,
-                color = Color.White,
-                shadowElevation = 6.dp,
-                modifier = Modifier.size(80.dp)
-            ) {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.icon),
-                        contentDescription = "Logo",
-                        modifier = Modifier.size(50.dp)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
             Text(
                 text = "Create Account",
                 fontSize = 28.sp,
@@ -82,11 +58,12 @@ fun RegistrationScreen(navController: NavController) {
                 color = CharcoalText
             )
 
+            Spacer(modifier = Modifier.height(6.dp))
+
             Text(
                 text = "Join DukaFlow to digitize your retail business",
                 fontSize = 14.sp,
-                color = CharcoalMuted,
-                modifier = Modifier.padding(top = 4.dp)
+                color = CharcoalMuted
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -102,6 +79,8 @@ fun RegistrationScreen(navController: NavController) {
                         .fillMaxWidth()
                         .padding(20.dp)
                 ) {
+                    val fieldShape = RoundedCornerShape(14.dp)
+
                     OutlinedTextField(
                         value = username,
                         onValueChange = { username = it },
@@ -110,7 +89,7 @@ fun RegistrationScreen(navController: NavController) {
                             Icon(Icons.Default.Person, contentDescription = "Username", tint = DustyBlue)
                         },
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = fieldShape,
                         singleLine = true
                     )
 
@@ -125,7 +104,7 @@ fun RegistrationScreen(navController: NavController) {
                         },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = fieldShape,
                         singleLine = true
                     )
 
@@ -141,7 +120,7 @@ fun RegistrationScreen(navController: NavController) {
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = fieldShape,
                         singleLine = true
                     )
 
@@ -157,7 +136,7 @@ fun RegistrationScreen(navController: NavController) {
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = fieldShape,
                         singleLine = true
                     )
 

@@ -10,8 +10,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.ShoppingCart
@@ -31,8 +31,6 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.lushlie.dukaflow.data.AuthViewModel
 import com.lushlie.dukaflow.navigation.ROUTE_ADD_PRODUCT
-import com.lushlie.dukaflow.navigation.ROUTE_INTENT
-import com.lushlie.dukaflow.navigation.ROUTE_UPLOAD_ORDER
 import com.lushlie.dukaflow.navigation.ROUTE_VIEW_ORDER
 import com.lushlie.dukaflow.navigation.ROUTE_VIEW_PRODUCTS
 import com.lushlie.dukaflow.ui.theme.*
@@ -66,13 +64,13 @@ fun HomeScreen1(navController: NavController) {
                         Spacer(modifier = Modifier.width(12.dp))
                         Column {
                             Text(
-                                text = "DukaFlow Merchant",
-                                fontSize = 18.sp,
+                                text = "DukaFlow Admin Workspace 🏪",
+                                fontSize = 17.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = CreamBg
                             )
                             Text(
-                                text = "Store Workspace",
+                                text = "Seller Management Control Center",
                                 fontSize = 12.sp,
                                 color = DustyBlue
                             )
@@ -101,8 +99,8 @@ fun HomeScreen1(navController: NavController) {
                     colors = NavigationBarItemDefaults.colors(selectedIconColor = SageGreen, indicatorColor = SageGreenLight)
                 )
                 NavigationBarItem(
-                    icon = { Icon(Icons.AutoMirrored.Filled.List, contentDescription = "Products") },
-                    label = { Text("Products") },
+                    icon = { Icon(Icons.AutoMirrored.Filled.List, contentDescription = "Catalog") },
+                    label = { Text("Catalog") },
                     selected = selectedTab == 1,
                     onClick = {
                         selectedTab = 1
@@ -112,7 +110,7 @@ fun HomeScreen1(navController: NavController) {
                 )
                 NavigationBarItem(
                     icon = { Icon(Icons.Default.ShoppingCart, contentDescription = "Orders") },
-                    label = { Text("Orders") },
+                    label = { Text("All Orders") },
                     selected = selectedTab == 2,
                     onClick = {
                         selectedTab = 2
@@ -132,7 +130,7 @@ fun HomeScreen1(navController: NavController) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Hero Welcome Banner with Sage Green Gradient
+            // Seller Welcome Hero Banner
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(22.dp),
@@ -150,14 +148,14 @@ fun HomeScreen1(navController: NavController) {
                 ) {
                     Column {
                         Text(
-                            text = "Welcome Back! 👋",
+                            text = "Seller Hub 📦",
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = "Manage your product catalog, customer orders, and shop actions seamlessly.",
+                            text = "Add, update, and delete store products while monitoring all customer orders.",
                             fontSize = 14.sp,
                             color = Color.White.copy(alpha = 0.9f),
                             lineHeight = 20.sp
@@ -166,115 +164,64 @@ fun HomeScreen1(navController: NavController) {
                 }
             }
 
+            // --- 1. PRODUCT MANAGEMENT SECTION ---
             Text(
-                text = "Quick Dashboard Actions",
+                text = "Product Catalog Management",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 color = CharcoalText,
-                modifier = Modifier.padding(top = 8.dp)
+                modifier = Modifier.padding(top = 4.dp)
             )
 
-            // Grid Action Cards
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                DashboardCard(
-                    title = "View Catalog",
-                    subtitle = "Browse Products",
-                    icon = Icons.AutoMirrored.Filled.List,
+                AdminDashboardCard(
+                    title = "Add New Product",
+                    subtitle = "Create & Upload Item",
+                    icon = Icons.Default.Add,
                     badgeColor = SageGreenLight,
                     iconColor = SageGreenDark,
-                    modifier = Modifier.weight(1f),
-                    onClick = { navController.navigate(ROUTE_VIEW_PRODUCTS) }
-                )
-
-                DashboardCard(
-                    title = "Add Product",
-                    subtitle = "Create New Item",
-                    icon = Icons.Default.Add,
-                    badgeColor = DustyBlueLight,
-                    iconColor = DustyBlueDark,
                     modifier = Modifier.weight(1f),
                     onClick = { navController.navigate(ROUTE_ADD_PRODUCT) }
                 )
-            }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                DashboardCard(
-                    title = "Place Order",
-                    subtitle = "Customer Sale",
-                    icon = Icons.Default.ShoppingCart,
+                AdminDashboardCard(
+                    title = "Update / Delete Catalog",
+                    subtitle = "Edit & Delete Items",
+                    icon = Icons.Default.Edit,
                     badgeColor = DustyBlueLight,
                     iconColor = DustyBlueDark,
                     modifier = Modifier.weight(1f),
-                    onClick = { navController.navigate(ROUTE_UPLOAD_ORDER) }
-                )
-
-                DashboardCard(
-                    title = "View Orders",
-                    subtitle = "Order History",
-                    icon = Icons.AutoMirrored.Filled.List,
-                    badgeColor = SageGreenLight,
-                    iconColor = SageGreenDark,
-                    modifier = Modifier.weight(1f),
-                    onClick = { navController.navigate(ROUTE_VIEW_ORDER) }
+                    onClick = { navController.navigate(ROUTE_VIEW_PRODUCTS) }
                 )
             }
 
-            // Support & Intents Banner Card
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { navController.navigate(ROUTE_INTENT) },
-                shape = RoundedCornerShape(18.dp),
-                colors = CardDefaults.cardColors(containerColor = CreamSurface),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Surface(
-                        shape = CircleShape,
-                        color = DustyBlueLight,
-                        modifier = Modifier.size(44.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.Send,
-                                contentDescription = "Actions",
-                                tint = DustyBlueDark
-                            )
-                        }
-                    }
-                    Spacer(modifier = Modifier.width(14.dp))
-                    Column {
-                        Text(
-                            text = "Merchant Communications & Actions",
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = CharcoalText
-                        )
-                        Text(
-                            text = "Call hotline, SMS, Email support desk & Share app",
-                            fontSize = 12.sp,
-                            color = CharcoalMuted
-                        )
-                    }
-                }
-            }
+            // --- 2. ORDER MANAGEMENT SECTION ---
+            Text(
+                text = "Customer Orders Management",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                color = CharcoalText,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+
+            AdminDashboardCard(
+                title = "View All Customer Orders",
+                subtitle = "Track & Manage All Buyer Purchases & Delivery Statuses",
+                icon = Icons.AutoMirrored.Filled.List,
+                badgeColor = SageGreenLight,
+                iconColor = SageGreenDark,
+                modifier = Modifier.fillMaxWidth(),
+                onClick = { navController.navigate(ROUTE_VIEW_ORDER) }
+            )
         }
     }
 }
 
 @Composable
-fun DashboardCard(
+fun AdminDashboardCard(
     title: String,
     subtitle: String,
     icon: ImageVector,

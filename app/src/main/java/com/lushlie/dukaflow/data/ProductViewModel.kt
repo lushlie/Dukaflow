@@ -26,6 +26,9 @@ import java.io.FileOutputStream
 
 class ProductViewModel : ViewModel() {
 
+    private val cloudinaryUrl = "https://api.cloudinary.com/v1_1/ft9k7zba/image/upload"
+    private val uploadPreset = "Dukaflow"
+
     val products = mutableStateListOf<Product>()
 
     fun fetchProducts(context: Context) {

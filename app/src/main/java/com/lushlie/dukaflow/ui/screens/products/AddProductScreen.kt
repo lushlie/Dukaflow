@@ -104,7 +104,7 @@ fun AddProductScreen(navController: NavController) {
                             label = "Image Picker Animation"
                         ) { targetUri ->
                             AsyncImage(
-                                model = targetUri ?: R.drawable.icon,
+                                model = targetUri ?: R.drawable.ic_launcher_background,
                                 contentDescription = "Product Image",
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize()

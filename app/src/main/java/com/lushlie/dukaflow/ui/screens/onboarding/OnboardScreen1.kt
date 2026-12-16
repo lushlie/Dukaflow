@@ -43,13 +43,6 @@ fun OnboardScreen1(navController: NavController) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = "DukaFlow",
-                fontSize = 26.sp,
-                fontWeight = FontWeight.Bold,
-                color = CharcoalText
-            )
-
             TextButton(onClick = { navController.navigate(ROUTE_LOGIN) }) {
                 Text(
                     text = "Skip",
@@ -66,7 +59,7 @@ fun OnboardScreen1(navController: NavController) {
                 .fillMaxWidth()
                 .height(330.dp),
             shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = CreamCard),
+            colors = CardDefaults.cardColors(containerColor = DustyBlueLight),
             elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
             Box(
@@ -76,7 +69,7 @@ fun OnboardScreen1(navController: NavController) {
                 contentAlignment = Alignment.Center
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.onboarding_shop),
+                    painter = painterResource(id = R.drawable.manage),
                     contentDescription = "Welcome Illustration",
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Fit

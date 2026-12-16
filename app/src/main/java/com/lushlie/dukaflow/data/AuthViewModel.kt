@@ -7,8 +7,8 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 import com.lushlie.dukaflow.models.User
-import com.lushlie.dukaflow.navigation.ROUTE_ADD_PRODUCT
 import com.lushlie.dukaflow.navigation.ROUTE_HOME1
+import com.lushlie.dukaflow.navigation.ROUTE_HOME2
 import com.lushlie.dukaflow.navigation.ROUTE_LOGIN
 import com.lushlie.dukaflow.navigation.ROUTE_REGISTRATION
 
@@ -25,8 +25,14 @@ class AuthViewModel(var navController: NavController, var context: Context) {
         }
     }
 
-    // Register user
-    fun signup(username: String, email: String, password: String, confirmpassword: String) {
+    // Register user with role: "admin" (Seller) or "user" (Buyer)
+    fun signup(
+        username: String,
+        email: String,
+        password: String,
+        confirmpassword: String,
+        role: String = "user"
+    ) {
         val auth = mAuth ?: return
         if (email.isBlank() || password.isBlank() || confirmpassword.isBlank()) {
             Toast.makeText(context, "Email and password cannot be blank", Toast.LENGTH_LONG).show()
@@ -36,7 +42,6 @@ class AuthViewModel(var navController: NavController, var context: Context) {
             auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener { task ->
                 if (task.isSuccessful) {
                     val uid = auth.currentUser!!.uid
-                    val role = "user"
 
                     val userdata = User(
                         username = username,
@@ -49,7 +54,7 @@ class AuthViewModel(var navController: NavController, var context: Context) {
                     val regRef = FirebaseDatabase.getInstance().getReference("Users/$uid")
                     regRef.setValue(userdata).addOnCompleteListener { result ->
                         if (result.isSuccessful) {
-                            Toast.makeText(context, "Registered Successfully", Toast.LENGTH_LONG).show()
+                            Toast.makeText(context, "Registered Successfully as ${if (role == "admin") "Seller" else "Buyer"}", Toast.LENGTH_LONG).show()
                             navController.navigate(ROUTE_LOGIN) {
                                 popUpTo(ROUTE_REGISTRATION) { inclusive = true }
                             }
@@ -64,7 +69,7 @@ class AuthViewModel(var navController: NavController, var context: Context) {
         }
     }
 
-    // Login user
+    // Login user and route based on role: "admin" (Seller -> ROUTE_HOME1), "user" (Buyer -> ROUTE_HOME2)
     fun login(email: String, password: String) {
         val auth = mAuth ?: return
         if (email.isBlank() || password.isBlank()) {
@@ -77,9 +82,10 @@ class AuthViewModel(var navController: NavController, var context: Context) {
 
                     userRef.get().addOnSuccessListener { snapshot ->
                         val role = snapshot.child("role").value?.toString() ?: "user"
-                        Toast.makeText(context, "Login Successful", Toast.LENGTH_SHORT).show()
+                        val roleTitle = if (role == "admin") "Seller" else "Buyer"
+                        Toast.makeText(context, "Welcome $roleTitle!", Toast.LENGTH_SHORT).show()
 
-                        val destination = if (role == "admin") ROUTE_ADD_PRODUCT else ROUTE_HOME1
+                        val destination = if (role == "admin") ROUTE_HOME1 else ROUTE_HOME2
                         navController.navigate(destination) {
                             popUpTo(ROUTE_LOGIN) { inclusive = true }
                         }

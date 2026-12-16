@@ -6,16 +6,13 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -38,13 +35,14 @@ fun SplashScreen(navController: NavController) {
     val authViewModel = remember { AuthViewModel(navController, context) }
 
     var startAnimation by remember { mutableStateOf(false) }
+    val isPreview = androidx.compose.ui.platform.LocalInspectionMode.current
     val scaleAnim by animateFloatAsState(
-        targetValue = if (startAnimation) 1f else 0.6f,
+        targetValue = if (startAnimation || isPreview) 1f else 0.6f,
         animationSpec = tween(durationMillis = 800, easing = FastOutSlowInEasing),
         label = "Logo Scale"
     )
     val alphaAnim by animateFloatAsState(
-        targetValue = if (startAnimation) 1f else 0f,
+        targetValue = if (startAnimation || isPreview) 1f else 0f,
         animationSpec = tween(durationMillis = 800),
         label = "Logo Alpha"
     )
@@ -77,27 +75,6 @@ fun SplashScreen(navController: NavController) {
                 .alpha(alphaAnim)
                 .padding(24.dp)
         ) {
-            Surface(
-                shape = CircleShape,
-                color = Color.White,
-                shadowElevation = 8.dp,
-                modifier = Modifier.size(150.dp)
-            ) {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.icon),
-                        contentDescription = "Dukaflow Logo",
-                        modifier = Modifier
-                            .size(110.dp)
-                            .padding(8.dp)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(28.dp))
 
             Text(
                 text = "DukaFlow",

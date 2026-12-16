@@ -42,12 +42,7 @@ fun OnboardScreen3(navController: NavController) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = "DukaFlow",
-                fontSize = 26.sp,
-                fontWeight = FontWeight.Bold,
-                color = CharcoalText
-            )
+
         }
 
         // Illustration Card Container
@@ -56,7 +51,7 @@ fun OnboardScreen3(navController: NavController) {
                 .fillMaxWidth()
                 .height(330.dp),
             shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = SageGreenLight),
+            colors = CardDefaults.cardColors(containerColor = DustyBlueLight),
             elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
             Box(
@@ -66,7 +61,7 @@ fun OnboardScreen3(navController: NavController) {
                 contentAlignment = Alignment.Center
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.onboarding_shop),
+                    painter = painterResource(id = R.drawable.grow),
                     contentDescription = "Grow Business Illustration",
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Fit
